@@ -22,5 +22,7 @@ This is a modern Angular application built to manage dynamic pricing tiers and i
    ```
 3. Open a browser and navigate to `http://localhost:4200/`.
 
+4. Or Use This URL to `https://dynamic-pricing-ui.vercel.app`.
+
 ## Author
 *Created as part of Dynamic Pricing UI Assessment.*
