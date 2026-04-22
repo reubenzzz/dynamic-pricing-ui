@@ -1,0 +1,39 @@
+<div class="pricing-container">
+  <div class="header-actions">
+    <h2>Dynamic Pricing Management</h2>
+    <button class="add-btn" (click)="addTier()">+ Add Column</button>
+  </div>
+  
+  <div class="table-wrapper">
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>Pricing Item</th>
+          @for (tier of pricing.tiers(); track tier.id) {
+            <th>
+              <div class="tier-header">
+                <h3>{{ tier.name }}</h3>
+                <button class="remove-btn" (click)="removeTier(tier.id)">×</button>
+              </div>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of pricing.items(); track item) {
+          <tr>
+            <td class="item-name">{{ item }}</td>
+            @for (tier of pricing.tiers(); track tier.id) {
+              <td>
+                <app-pricing-editor 
+                  [value]="tier.values[item] || 0" 
+                  (valueChanged)="onPriceChange(tier.id, item, $event)">
+                </app-pricing-editor>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
